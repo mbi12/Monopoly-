@@ -21,8 +21,6 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
-        settings.setAllowContentAccess(false);
-        settings.setMediaPlaybackRequiresGesture(true);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
 
