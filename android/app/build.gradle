@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mochi.lane'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.mochi.lane'
+        minSdk 23
+        targetSdk 30
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir("$buildDir/generated/game-assets")
+        }
+    }
+}
+
+// Embed the current single-file game at build time; no duplicate game source is needed.
+def embedGame = tasks.register('embedGame', Copy) {
+    from(rootProject.file('../index.html'))
+    into("$buildDir/generated/game-assets")
+}
+
+preBuild.dependsOn(embedGame)

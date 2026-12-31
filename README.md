@@ -22,6 +22,14 @@ Tap any tile for a bottom-sheet rent and ownership inspection. The **Shop bag** 
 
 Sound uses short synthesized Web Audio cues and never autoplays. Haptics are off by default and only call `navigator.vibrate` after explicit opt-in. Stable game states autosave to `localStorage`; use **Resume Match** on the start screen to continue.
 
+## Offline Android APK
+
+The `android/` project packages the same `index.html` into an installable Android app. The APK embeds the game in its assets and does **not** request internet permission, so it plays without WiFi or mobile data after installation.
+
+Download **Mochi-Lane-1.0.apk** from the [GitHub release](https://github.com/mbi12/Monopoly-/releases/tag/v1.0.0). On your Huawei phone, open the downloaded APK from Files or Downloads and allow installation from unknown sources if Android asks. The workflow produces a directly installable, debug-signed APK; it is not a Play Store submission.
+
+The included GitHub Actions workflow builds the APK and publishes the release asset. No web app, PWA, account, or online service is needed to play the installed game.
+
 ## Mobile and offline notes
 
 The layout targets a 360 px CSS portrait viewport, safe-area insets, 44 px minimum touch controls, reduced-motion preferences, and a landscape “Rotate to Portrait” tip. It includes `viewport-fit=cover` and `100vh`/`100dvh` fallbacks. All artwork and sound are generated locally; there are no external runtime dependencies.
