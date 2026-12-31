@@ -47,6 +47,7 @@
     .hud-actions { display:flex; align-items:center; gap:6px; }
     .hud-button { width:44px; height:44px; padding:0; display:grid; place-items:center; color:var(--ink); background:rgba(255,255,255,.72); border:1px solid var(--line); font-size:17px; font-weight:900; }
     .hud-button.speed { width:49px; font-size:12px; color:var(--matcha-dark); }
+    .hud-button svg { display:block; width:20px; height:20px; }
     .game-shell { width:min(1100px,calc(100% - 24px)); margin:8px auto 28px; display:grid; grid-template-columns:minmax(0,600px) 280px; gap:20px; align-items:start; }
     .board-column { min-width:0; position:relative; }
     .board {
@@ -71,11 +72,11 @@
     .tile.top .tile-color { left:0; right:0; bottom:0; height:20%; }
     .tile.left .tile-color { right:0; top:0; bottom:0; width:20%; }
     .tile.right .tile-color { left:0; top:0; bottom:0; width:20%; }
-    .tile-name { position:relative; z-index:2; max-width:100%; font-size:clamp(7px,1.45vw,12px); font-weight:950; line-height:1.05; letter-spacing:-.03em; overflow-wrap:anywhere; }
-    .tile-price { position:relative; z-index:2; margin-top:3px; color:var(--muted); font-size:clamp(6px,1.1vw,9px); font-weight:800; line-height:1; }
+    .tile-name { position:relative; z-index:2; max-width:100%; font-size:clamp(9px,2vw,12px); font-weight:950; line-height:1.05; letter-spacing:-.03em; overflow-wrap:anywhere; }
+    .tile-price { position:relative; z-index:2; margin-top:3px; color:var(--muted); font-size:clamp(7px,1.4vw,9px); font-weight:800; line-height:1; }
     .tile-icon { position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%); width:42%; height:42%; color:var(--tile-color,#b98265); opacity:.72; pointer-events:none; }
     .tile-icon svg { display:block; width:100%; height:100%; }
-    .tile:not(.shop) .tile-name { position:absolute; left:2px; right:2px; bottom:13px; font-size:clamp(6px,1.15vw,9px); text-transform:uppercase; letter-spacing:.02em; }
+    .tile:not(.shop) .tile-name { position:absolute; left:2px; right:2px; top:13px; bottom:auto; font-size:clamp(8px,1.6vw,10px); text-transform:uppercase; letter-spacing:.02em; }
     .tile:not(.shop) .tile-price { display:none; }
     .tile.corner .tile-name { color:#8b684f; }
     .owner-dot { position:absolute; z-index:5; right:4px; top:4px; width:9px; height:9px; border:2px solid var(--paper); border-radius:50%; background:var(--owner-color); box-shadow:0 1px 3px rgba(73,59,74,.2); }
@@ -85,7 +86,9 @@
     .stars .star.pop { animation:star-pop .3s var(--spring); }
     .tokens { position:absolute; z-index:7; right:3px; bottom:3px; display:flex; align-items:flex-end; justify-content:flex-end; max-width:80%; pointer-events:none; }
     .tile.top .tokens { top:3px; bottom:auto; }
-    .tile.left .tokens,.tile.right .tokens { left:3px; right:auto; }
+    .tile.top:not(.shop) .tokens { top:auto; bottom:3px; }
+    .tile.left .tokens,.tile.right .tokens { left:auto; right:3px; }
+    .tile.top .owner-dot { top:auto; bottom:4px; }
     .mascot-token { width:clamp(19px,3.6vw,29px); height:clamp(19px,3.6vw,29px); margin-left:-5px; padding:2px; border:2px solid var(--token-color); border-radius:50%; background:var(--paper); box-shadow:0 2px 4px rgba(73,59,74,.2); }
     .mascot-token:first-child { margin-left:0; }
     .mascot-token svg { display:block; width:100%; height:100%; }
@@ -263,12 +266,12 @@
       .game-shell { width:calc(100% - 12px); margin-bottom:18px; }
       .board { gap:2px; padding:4px; border-radius:15px; }
       .tile { padding:7px 2px 10px; border-radius:6px; }
-      .tile-name { font-size:7px; }
-      .tile-price { font-size:6px; }
-      .tile:not(.shop) .tile-name { font-size:6px; bottom:10px; }
+      .tile-name { font-size:9px; }
+      .tile-price { font-size:7px; }
+      .tile:not(.shop) .tile-name { top:10px; bottom:auto; font-size:8px; }
       .owner-dot { width:7px; height:7px; right:3px; top:3px; }
       .pair-badge { left:3px; top:3px; font-size:8px; }
-      .stars { left:3px; bottom:2px; font-size:8px; }
+      .stars { left:3px; bottom:2px; font-size:9px; }
       .mascot-token { width:18px; height:18px; margin-left:-5px; border-width:1px; }
       .board-center { gap:5px; padding:7px; }
       .turn-badge,.pot-badge { padding:4px 5px; font-size:8px; }
@@ -310,10 +313,10 @@
         <div><div class="brand-name">Mochi Lane</div><div class="brand-sub">a cozy little board game</div></div>
       </div>
       <div class="hud-actions">
-        <button class="hud-button" data-action="open-start" title="New game" aria-label="New game">↻</button>
-        <button class="hud-button" data-action="toggle-sound" id="sound-button" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+        <button class="hud-button" data-action="open-start" data-ui-icon="new" title="New game" aria-label="New game"></button>
+        <button class="hud-button" data-action="toggle-sound" data-ui-icon="sound" id="sound-button" title="Toggle sound" aria-label="Toggle sound"></button>
         <button class="hud-button speed" data-action="toggle-speed" id="speed-button" title="Animation speed" aria-label="Animation speed">1×</button>
-        <button class="hud-button" data-action="open-settings" title="Settings" aria-label="Settings">⚙</button>
+        <button class="hud-button" data-action="open-settings" data-ui-icon="settings" title="Settings" aria-label="Settings"></button>
       </div>
     </header>
     <main class="game-shell">
@@ -457,6 +460,16 @@
     return `<svg ${common}><path d="M5 14h22l-3 13H8zM8 14V9h16v5M11 19h10"/></svg>`;
   }
 
+  function uiIcon(name) {
+    const paths={
+      new:'<path d="M20 11a8 8 0 1 0-2 5.3"/><path d="M20 4v7h-7"/>',
+      sound:'<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/>',
+      muted:'<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9l5 6m0-6l-5 6"/>',
+      settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'
+    };
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.new}</svg>`;
+  }
+
   // ---------- Board, HUD, and action rendering ----------
   function tileCoord(index) {
     if(index<=5)return {row:6,col:6-index,side:'bottom'};
@@ -526,7 +539,7 @@
   function controlTrayHTML() {
     const p=currentPlayer();let html='';
     if(p&&!state.gameOver&&p.type==='human') {
-      html+=`<button class="tray-button" data-action="open-manager">👜 Shop bag</button><button class="tray-button" data-action="show-rules">How to play</button>`;
+      html+=`<button class="tray-button" data-action="open-manager">Shop bag</button><button class="tray-button" data-action="show-rules">How to play</button>`;
       if(p.timeout&&p.timeoutCards.length)html+=`<button class="tray-button accent" data-action="use-timeout-card">Use Time-Out card (${p.timeoutCards.length})</button>`;
     } else html+=`<button class="tray-button" data-action="show-rules">How to play</button><button class="tray-button" data-action="open-start">New game</button>`;
     return html;
@@ -542,7 +555,8 @@
     return `<section class="panel"><div class="panel-title">MASCOTS <span>${activePlayers().length} playing</span></div><div class="player-list">${players}</div></section>${turn}<section class="panel mini-help"><strong>Cozy tip:</strong> Own both shops in a color to unlock double base rent. Tap any tile to inspect rents and stars.</section>`;
   }
   function renderTopbar() {
-    const sound=$('#sound-button'),speed=$('#speed-button');if(sound){sound.textContent=state.muted?'🔇':'🔊';sound.setAttribute('aria-label',state.muted?'Unmute sound':'Mute sound');}if(speed)speed.textContent=`${state.speed}×`;
+    $$('[data-ui-icon]').forEach(button=>{const name=button.dataset.uiIcon==='sound'&&state.muted?'muted':button.dataset.uiIcon;button.innerHTML=uiIcon(name);});
+    const sound=$('#sound-button'),speed=$('#speed-button');if(sound)sound.setAttribute('aria-label',state.muted?'Unmute sound':'Mute sound');if(speed)speed.textContent=`${state.speed}×`;
   }
   function renderBoard() {$('#board').innerHTML=TILES.map((_,i)=>tileHTML(i)).join('')+centerHTML();}
   function render() {renderBoard();$('#side-panel').innerHTML=sidebarHTML();$('#control-tray').innerHTML=controlTrayHTML();renderTopbar();}
@@ -574,7 +588,7 @@
     gameSerial++;clearTimeout(aiTimer);cancelModals();state.phase='start';state.busy=false;setupMode=state.mode||setupMode;savedGame=readSave()||savedGame;render();renderStartScreen();
   }
   function settingsHTML() {
-    return `<div id="settings-panel">${modalHeader('SETTINGS','Cozy controls','Make Mochi Lane comfortable for your device.',true)}<div class="settings-list"><div class="setting-row"><div><strong>Sound</strong><small>Soft synthesized chimes</small></div><button class="ghost-button" data-action="toggle-sound">${state.muted?'🔇 Off':'🔊 On'}</button></div><div class="setting-row"><div><strong>Haptics</strong><small>Default off · opt in only</small></div><button class="ghost-button" data-action="toggle-haptics">${state.haptics?'On':'Off'}</button></div><div class="setting-row"><div><strong>Speed</strong><small>Hops and Cute Bot turns</small></div><button class="ghost-button" data-action="toggle-speed">${state.speed}×</button></div></div><div class="modal-actions"><button class="soft-button" data-action="show-rules">How to play</button><button class="danger-button" data-action="open-start">Restart match</button><button class="primary-button" data-action="close-modal">Done</button></div></div>`;
+    return `<div id="settings-panel">${modalHeader('SETTINGS','Cozy controls','Make Mochi Lane comfortable for your device.',true)}<div class="settings-list"><div class="setting-row"><div><strong>Sound</strong><small>Soft synthesized chimes</small></div><button class="ghost-button" data-action="toggle-sound">${state.muted?'Off':'On'}</button></div><div class="setting-row"><div><strong>Haptics</strong><small>Default off · opt in only</small></div><button class="ghost-button" data-action="toggle-haptics">${state.haptics?'On':'Off'}</button></div><div class="setting-row"><div><strong>Speed</strong><small>Hops and Cute Bot turns</small></div><button class="ghost-button" data-action="toggle-speed">${state.speed}×</button></div></div><div class="modal-actions"><button class="soft-button" data-action="show-rules">How to play</button><button class="danger-button" data-action="open-start">Restart match</button><button class="primary-button" data-action="close-modal">Done</button></div></div>`;
   }
   function refreshSettings() {if($('#settings-panel'))openModal(settingsHTML(),'',true);}
   function openSettings() {if(modalOpen)return;if(state.busy){toast('Wait for the current move to finish.');return;}openModal(settingsHTML(),'',true);}
@@ -953,11 +967,11 @@
   // ---------- Victory, Play Again, and event wiring ----------
   function showVictory() {
     if(modalOpen)return;const winner=playerById(state.winner);if(!winner)return;
-    openModal(`<div class="winner-trophy">🏆</div><div class="winner-name">${esc(winner.name)} wins!</div><div class="winner-sub">${winner.name} is the sweetest host on Mochi Lane · turn ${state.turn}</div><div class="start-mascots" style="margin:18px 0 8px">${state.players.map(p=>`<span class="mascot-token ${p.bankrupt?'':'' }" style="--token-color:${p.color};${p.bankrupt?'opacity:.3;filter:grayscale(1)':''}">${mascotSVG(p.mascot,p.color)}</span>`).join('')}</div><div class="detail-grid">${state.players.map(p=>`<div class="detail-stat"><span>${esc(p.name)}</span><strong>${coin(p.cash)}</strong></div>`).join('')}</div><p class="start-note">Mochi Lane thanks you for a cozy game. Everyone can meet the lane again.</p><div class="modal-actions"><button class="soft-button" data-action="play-again">Play Again</button><button class="primary-button" data-action="open-start">New Match</button></div>`,'start-modal',false);
+    openModal(`<div class="winner-trophy">★</div><div class="winner-name">${esc(winner.name)} wins!</div><div class="winner-sub">${winner.name} is the sweetest host on Mochi Lane · turn ${state.turn}</div><div class="start-mascots" style="margin:18px 0 8px">${state.players.map(p=>`<span class="mascot-token ${p.bankrupt?'':'' }" style="--token-color:${p.color};${p.bankrupt?'opacity:.3;filter:grayscale(1)':''}">${mascotSVG(p.mascot,p.color)}</span>`).join('')}</div><div class="detail-grid">${state.players.map(p=>`<div class="detail-stat"><span>${esc(p.name)}</span><strong>${coin(p.cash)}</strong></div>`).join('')}</div><p class="start-note">Mochi Lane thanks you for a cozy game. Everyone can meet the lane again.</p><div class="modal-actions"><button class="soft-button" data-action="play-again">Play Again</button><button class="primary-button" data-action="open-start">New Match</button></div>`,'start-modal',false);
     const center=rectCenter('.winner-trophy');if(center)spawnConfetti(center.x,center.y,30);setTimeout(()=>{const c=rectCenter('.winner-trophy');if(c)spawnConfetti(c.x,c.y,20);},180);
   }
   function playAgain() {clearTimeout(aiTimer);cancelModals();startNewGame(state.mode);}
-  function toggleSound() {state.muted=!state.muted;persistSettings();if(!state.muted)unlockAudio();playSound('tap');if(state.mode&&modalOpen)$('#settings-panel')?refreshSettings():renderTopbar();else renderTopbar();showMiniToast(state.muted?'Sound off':'Sound on');}
+  function toggleSound() {state.muted=!state.muted;persistSettings();if(!state.muted)unlockAudio();playSound('tap');if(modalOpen&&$('#settings-panel'))refreshSettings();renderTopbar();showMiniToast(state.muted?'Sound off':'Sound on');}
   function toggleHaptics() {state.haptics=!state.haptics;persistSettings();refreshSettings();if(state.haptics)haptic(12);showMiniToast(state.haptics?'Haptics on':'Haptics off');}
   function toggleSpeed() {state.speed=state.speed===2?1:2;persistSettings();renderTopbar();if($('#settings-panel'))refreshSettings();showMiniToast(`Speed · ${state.speed}×`);}
   function unlockGesture() {unlockAudio();}
