@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.mochi.lane'
+    namespace 'com.monopoly.classic'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.mochi.lane'
+        applicationId 'com.monopoly.classic'
         minSdk 23
         targetSdk 30
         versionCode 2

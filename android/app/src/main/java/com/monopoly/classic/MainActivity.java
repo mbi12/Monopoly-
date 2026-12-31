@@ -1,4 +1,4 @@
-package com.mochi.lane;
+package com.monopoly.classic;
 
 import android.app.Activity;
 import android.graphics.Color;
