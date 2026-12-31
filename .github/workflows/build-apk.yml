@@ -83,7 +83,7 @@ jobs:
           retention-days: 30
 
       - name: Publish release download
-        if: github.event_name == 'workflow_dispatch' && github.event.inputs.publish == true
+        if: github.event_name == 'workflow_dispatch' && fromJSON(github.event.inputs.publish) == true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
