@@ -1,4 +1,4 @@
-package com.monopoly.classic;
+package com.monopoly.three;
 
 import android.app.Activity;
 import android.graphics.Color;
@@ -8,7 +8,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** A fully offline Android shell for the bundled Monopoly Classic game. */
+/** A fully offline Android shell for the bundled Monopoly 3D game. */
 public class MainActivity extends Activity {
     private WebView gameView;
 
@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
 
-        gameView.setBackgroundColor(Color.rgb(255, 248, 237));
+        gameView.setBackgroundColor(Color.rgb(9, 17, 31));
         gameView.setFitsSystemWindows(true);
         gameView.setWebViewClient(new WebViewClient() {
             @Override

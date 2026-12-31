@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'MonopolyClassic'
+rootProject.name = 'Monopoly3D'
 include ':app'

@@ -44,6 +44,14 @@ jobs:
           test -s "$APK"
           unzip -t "$APK" >/dev/null
           unzip -p "$APK" assets/index.html | cmp - index.html
+          if grep -Eq '<script[^>]+src=' index.html; then
+            echo "APK must not load external scripts"
+            exit 1
+          fi
+          if grep -q 'cdn.jsdelivr.net\|unpkg.com' index.html; then
+            echo "APK must not reference CDN loaders"
+            exit 1
+          fi
 
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           test -n "$AAPT"
@@ -54,23 +62,23 @@ jobs:
           fi
 
       - name: Package download
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Monopoly-Classic-2.0.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Monopoly-3D-3.0.apk
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: monopoly-classic-android-apk
-          path: Monopoly-Classic-2.0.apk
+          name: monopoly-3d-android-apk
+          path: Monopoly-3D-3.0.apk
           retention-days: 30
 
       - name: Publish release download
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v2.0.0 >/dev/null 2>&1; then
-            gh release upload v2.0.0 Monopoly-Classic-2.0.apk --clobber
+          if gh release view v3.0.0 >/dev/null 2>&1; then
+            gh release upload v3.0.0 Monopoly-3D-3.0.apk --clobber
           else
-            gh release create v2.0.0 Monopoly-Classic-2.0.apk \
-              --title "Monopoly Classic 2.0 — Offline Android App" \
-              --notes "Install this APK on your Android phone. Monopoly Classic is bundled inside and plays offline."
+            gh release create v3.0.0 Monopoly-3D-3.0.apk \
+              --title "Monopoly 3D 3.0 — Offline Android App" \
+              --notes "Install this APK on your Android phone. The 3D city board and game engine are bundled inside and play offline."
           fi
