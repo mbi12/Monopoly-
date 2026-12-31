@@ -5,6 +5,12 @@ on:
     branches:
       - arena/efc84eb6-monopoly
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified APK as a GitHub release
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -34,6 +40,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Check embedded game syntax
+        run: |
+          python3 -c "from pathlib import Path; s=Path('index.html').read_text(); Path('/tmp/monopoly-app.js').write_text(s.split('<script>')[-1].split('</script>')[0])"
+          node --check /tmp/monopoly-app.js
+
       - name: Build offline APK
         working-directory: android
         run: gradle :app:assembleDebug --no-daemon --stacktrace
@@ -62,23 +73,24 @@ jobs:
           fi
 
       - name: Package download
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Monopoly-3D-3.2.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Monopoly-3D-4.0.apk
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: monopoly-3d-android-apk
-          path: Monopoly-3D-3.2.apk
+          path: Monopoly-3D-4.0.apk
           retention-days: 30
 
       - name: Publish release download
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.publish == true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v3.2.0 >/dev/null 2>&1; then
-            gh release upload v3.2.0 Monopoly-3D-3.2.apk --clobber
+          if gh release view v4.0.0 >/dev/null 2>&1; then
+            gh release upload v4.0.0 Monopoly-3D-4.0.apk --clobber
           else
-            gh release create v3.2.0 Monopoly-3D-3.2.apk \
-              --title "Monopoly 3D 3.2 — Offline Android App" \
-              --notes "Install this APK on your Android phone. Includes crisp high-resolution 3D rendering, cinematic turn animations, and fully offline gameplay."
+            gh release create v4.0.0 Monopoly-3D-4.0.apk \
+              --title "Monopoly 3D 4.0 — Offline Android App" \
+              --notes "Install this APK on your Android phone. Includes the premium city table, cinematic animation, procedural audio, haptics, settings, and fully offline gameplay. Physical-phone testing is still required."
           fi

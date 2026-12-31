@@ -2,6 +2,8 @@
 
 A self-contained, offline 3D city-style Monopoly game for phones and desktops. The entire experience is contained in `index.html`: the game code, artwork, and Three.js rendering engine are embedded locally, with no CDN, packages, external images, fonts, audio files, or network connection required at runtime.
 
+See [PREMIUM_UPGRADE.md](PREMIUM_UPGRADE.md) for the 4.0 feature inventory, verification report, limitations, and build/install instructions.
+
 ## Run
 
 Open `index.html` in a modern browser with WebGL enabled. The 3D board renders locally and works offline after the file is available. No web hosting, PWA files, accounts, or online services are required.
