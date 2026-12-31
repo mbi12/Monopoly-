@@ -8,7 +8,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** A fully offline Android shell for the bundled Mochi Lane game. */
+/** A fully offline Android shell for the bundled Monopoly Classic game. */
 public class MainActivity extends Activity {
     private WebView gameView;
 

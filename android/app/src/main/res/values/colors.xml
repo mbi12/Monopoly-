@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="cream">#FFF8ED</color>
-    <color name="strawberry">#C95F82</color>
+    <color name="classic_green">#0B5D3B</color>
+    <color name="classic_gold">#C7A33A</color>
+    <color name="classic_cream">#F7F3E8</color>
 </resources>

@@ -54,23 +54,23 @@ jobs:
           fi
 
       - name: Package download
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mochi-Lane-1.0.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Monopoly-Classic-2.0.apk
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mochi-lane-android-apk
-          path: Mochi-Lane-1.0.apk
+          name: monopoly-classic-android-apk
+          path: Monopoly-Classic-2.0.apk
           retention-days: 30
 
       - name: Publish release download
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 Mochi-Lane-1.0.apk --clobber
+          if gh release view v2.0.0 >/dev/null 2>&1; then
+            gh release upload v2.0.0 Monopoly-Classic-2.0.apk --clobber
           else
-            gh release create v1.0.0 Mochi-Lane-1.0.apk \
-              --title "Mochi Lane 1.0 — Offline Android App" \
-              --notes "Install this APK on your Android phone. Mochi Lane is bundled inside and plays offline."
+            gh release create v2.0.0 Monopoly-Classic-2.0.apk \
+              --title "Monopoly Classic 2.0 — Offline Android App" \
+              --notes "Install this APK on your Android phone. Monopoly Classic is bundled inside and plays offline."
           fi
