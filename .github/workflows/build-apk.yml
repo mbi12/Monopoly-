@@ -62,23 +62,23 @@ jobs:
           fi
 
       - name: Package download
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Monopoly-3D-3.1.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Monopoly-3D-3.2.apk
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: monopoly-3d-android-apk
-          path: Monopoly-3D-3.1.apk
+          path: Monopoly-3D-3.2.apk
           retention-days: 30
 
       - name: Publish release download
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v3.1.0 >/dev/null 2>&1; then
-            gh release upload v3.1.0 Monopoly-3D-3.1.apk --clobber
+          if gh release view v3.2.0 >/dev/null 2>&1; then
+            gh release upload v3.2.0 Monopoly-3D-3.2.apk --clobber
           else
-            gh release create v3.1.0 Monopoly-3D-3.1.apk \
-              --title "Monopoly 3D 3.1 — Offline Android App" \
-              --notes "Install this APK on your Android phone. The 3D city board and game engine are bundled inside and play offline."
+            gh release create v3.2.0 Monopoly-3D-3.2.apk \
+              --title "Monopoly 3D 3.2 — Offline Android App" \
+              --notes "Install this APK on your Android phone. Includes crisp high-resolution 3D rendering, cinematic turn animations, and fully offline gameplay."
           fi

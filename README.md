@@ -21,13 +21,13 @@ You play against three computer opponents. The dark glass HUD shows your wallet,
 - Escape Jail by paying **$50** or rolling doubles. If you cannot pay a debt, the game mortgages eligible property before bankruptcy.
 - Use **Log** for game activity and the menu for sound, save, load, and a fresh table. Saves use browser storage, with a JSON file fallback when storage is unavailable.
 
-The layout includes a compact phone HUD, safe-area insets, touch-friendly dock controls, and a larger desktop board view. Sound uses short synthesized Web Audio cues and does not autoplay.
+The layout includes a compact phone HUD, safe-area insets, 44 px touch targets, high-resolution antialiased 3D rendering, and a larger desktop board view. Camera moves keep the board framed during turns. Sound uses short synthesized Web Audio cues and does not autoplay.
 
 ## Offline Android APK
 
 The `android/` project packages the same `index.html` into an installable Android app. The APK embeds the game and the Three.js engine in its assets and does **not** request internet permission, so it plays without WiFi or mobile data after installation.
 
-Download **Monopoly-3D-3.1.apk** from the [GitHub release](https://github.com/mbi12/Monopoly-/releases/tag/v3.1.0). On your phone, open the downloaded APK from Files or Downloads and allow installation from unknown sources if Android asks. The workflow produces a directly installable, debug-signed APK; it is not a Play Store submission.
+Download **Monopoly-3D-3.2.apk** from the [GitHub release](https://github.com/mbi12/Monopoly-/releases/tag/v3.2.0). On your phone, open the downloaded APK from Files or Downloads and allow installation from unknown sources if Android asks. The workflow produces a directly installable, debug-signed APK; it is not a Play Store submission.
 
 The included GitHub Actions workflow builds the APK, verifies the archive and embedded game, rejects external script tags and CDN loaders, checks that internet permission is absent, and publishes the release asset. No web app, PWA, account, or online service is needed to play the installed game.
 
