@@ -55,8 +55,9 @@ The following checks were run against the current source or an instrumented copy
 | Production offline smoke test at 360×780, DPR 2 | Pass, `external []`, `errors []` |
 | Menu/settings/native-Back/sound interaction pass | Pass, settings persisted, `external []`, `errors []` |
 | Visual inspection | Menu, purchase dialog, building flow, and corrected tile orientation inspected |
+| 360×780 responsive/touch audit | Pass: no overflow, 720×1560 canvas, visible controls at least 44×44 CSS px |
 
-Software Chromium was used for automated browser checks. It is not a physical-phone performance benchmark. Android CI compilation and APK inspection are tracked below.
+Software Chromium was used for automated browser checks. It is not a physical-phone performance benchmark. Android CI compiles the Java shell, checks the embedded script, verifies the APK archive and embedded HTML, and checks permissions.
 
 ## Limitations and remaining verification
 
@@ -92,6 +93,8 @@ The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 2. Open it from Files or Downloads and allow installation from unknown sources if Android asks.
 3. Launch **Monopoly 3D**. The game and its engine are already embedded; WiFi and mobile data are not needed after installation.
 
-## Current Android build status
+## Android build and release status
 
-Pending CI compilation and APK inspection at the time this document was first written. Update this section with the run ID, artifact verification, and release link after the build completes.
+The premium source is packaged as `Monopoly-3D-4.0.apk` by the workflow. Successful CI runs verify Java compilation, JavaScript syntax, the APK ZIP, exact embedded-HTML equality, external-script checks, and absence of Internet permission. The release asset is available from [Monopoly 3D 4.0 — Offline Android App](https://github.com/mbi12/Monopoly-/releases/tag/v4.0.0).
+
+The APK is debug-signed and has **not** been physically tested on a phone. Use the limitations above when evaluating device performance and haptics. GitHub Actions run history is available in the [workflow runs](https://github.com/mbi12/Monopoly-/actions/workflows/build-apk.yml).

@@ -131,8 +131,9 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         if (gameView != null) {
-            gameView.evaluateJavascript("window.nativeLifecycle && window.nativeLifecycle('pause')", null);
-            gameView.onPause();
+            gameView.evaluateJavascript("window.nativeLifecycle && window.nativeLifecycle('pause')", value -> {
+                if (gameView != null) gameView.onPause();
+            });
         }
     }
 
