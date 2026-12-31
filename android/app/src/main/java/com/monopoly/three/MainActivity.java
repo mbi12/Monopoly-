@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
                         vibrator.vibrate(VibrationEffect.createOneShot(duration, amplitude));
                     }
                 } else if (pattern != null) {
-                    vibrator.vibrate(pattern);
+                    vibrator.vibrate(pattern, -1);
                 } else {
                     vibrator.vibrate(duration);
                 }
