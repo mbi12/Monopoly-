@@ -11,6 +11,8 @@ Open `index.html` in a modern browser with WebGL enabled. The 3D board renders l
 You play against three computer opponents. The dark glass HUD shows your wallet, net worth, dice, position, property count, and the other players.
 
 - Drag to orbit the 3D table, pinch or scroll to zoom, and tap a tile to inspect it.
+- Roll two dice with a cinematic dice-tray animation, then watch the token hop tile by tile as the camera follows.
+- Land with a glowing pulse, floating result label, and confetti; purchases and houses/hotels have their own construction animations.
 - Roll two dice and move around the traditional 40-space board. Pass or land on **GO** to collect **$200**.
 - Buy streets, railroads, and utilities. Complete a color group to double its base rent.
 - Build evenly across a color group, up to four houses and then a hotel. Open **Assets** to build, sell buildings, mortgage, or redeem property.
@@ -25,7 +27,7 @@ The layout includes a compact phone HUD, safe-area insets, touch-friendly dock c
 
 The `android/` project packages the same `index.html` into an installable Android app. The APK embeds the game and the Three.js engine in its assets and does **not** request internet permission, so it plays without WiFi or mobile data after installation.
 
-Download **Monopoly-3D-3.0.apk** from the [GitHub release](https://github.com/mbi12/Monopoly-/releases/tag/v3.0.0). On your phone, open the downloaded APK from Files or Downloads and allow installation from unknown sources if Android asks. The workflow produces a directly installable, debug-signed APK; it is not a Play Store submission.
+Download **Monopoly-3D-3.1.apk** from the [GitHub release](https://github.com/mbi12/Monopoly-/releases/tag/v3.1.0). On your phone, open the downloaded APK from Files or Downloads and allow installation from unknown sources if Android asks. The workflow produces a directly installable, debug-signed APK; it is not a Play Store submission.
 
 The included GitHub Actions workflow builds the APK, verifies the archive and embedded game, rejects external script tags and CDN loaders, checks that internet permission is absent, and publishes the release asset. No web app, PWA, account, or online service is needed to play the installed game.
 
